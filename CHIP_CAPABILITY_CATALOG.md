@@ -1,6 +1,6 @@
 # OneSay OS Hardware & Chip Capability Catalog
 
-All verified, reusable chip and peripheral channels internalized in the current OneSay OS release (`v0.1.20`). Every capability runs as an additive external module with **zero upstream firmware source modifications**.
+All verified, reusable chip and peripheral channels internalized in the current OneSay OS release (`v0.1.21`). Every capability runs as an additive external module with **zero upstream firmware source modifications**.
 
 | Capability ID | Chip / Peripheral | Bus / Interface | Summary | Verified On |
 | --- | --- | --- | --- | --- |
@@ -9,7 +9,7 @@ All verified, reusable chip and peripheral channels internalized in the current 
 | `cap-screen-esp-iris` | `ESP-Iris` (`480×480` Vibe Mode) | RGB / SPI | Coexistence display bridge preserving Vibe Mode | `esp-mosaico` |
 | `cap-touch-cst816s` | `CST816S` capacitive touch | I2C (`0x15`) | Round touchscreen input with optional interrupt pin | `rotating-miaoban-v20`, `waveshare-175c` |
 | `cap-touch-ic-ai01h` | `AI01H` single-key touch IC | Digital GPIO (active-high) | Head-top tap wake/talk with debounce and 800 ms cooldown | `rotating-miaoban-v20` |
-| `cap-imu-qmi8658` | `QMI8658A` / `QMI8658C` 6-axis IMU | Shared I2C (`0x6A` / `0x6B`) | Little-endian `±8g` / `±512 dps` polling, vigorous shake reaction, and asleep lift-to-wake | `rotating-miaoban-v20` |
+| `cap-imu-qmi8658` | `QMI8658A` / `QMI8658C` 6-axis IMU | Shared I2C (`0x6A` / `0x6B`) | Little-endian `±8g` / `±512 dps` polling, vigorous shake reaction, asleep lift-to-wake, and bounded per-boot self-recovery (locked re-probe and reconfigure, no shared-bus reset) | `rotating-miaoban-v20` |
 | `cap-audio-dual-mic-doa` | `ES7210` + `esp_apa_doa` (`1.0.0`) | I2S codec data decorator | Zero-patch dual-mic acoustic DOA (`0°–180°`) with active-listening gate, speech-energy threshold, speaker echo hold, and stepper-motor noise blanking | `rotating-miaoban-v20` |
 | `cap-base-uart-aa55` | Rotating stepper-motor base (`ESP32-C3`) | UART (`115200 8N1`, `AA 55`) | Non-blocking binary angle/action framing + heartbeat online tracking | `rotating-miaoban-v20` |
 | `cap-power-pmos-soft-latch` | `PG2` PMOS soft-latch + `PG1` power key | RTC GPIO + `gpio_hold_en` | Early C-constructor glitch-free power hold surviving software & USB resets; clean release on long-press power-off | `rotating-miaoban-v20` |
