@@ -1,6 +1,6 @@
 # OneSay OS Hardware & Chip Capability Catalog
 
-All verified, reusable chip and peripheral channels internalized in the current OneSay OS release (`v0.1.22`). Every capability runs as an additive external module with **zero upstream firmware source modifications**.
+All verified, reusable chip and peripheral channels internalized in the current OneSay OS release (`v0.1.23`). Every capability runs as an additive external module with **zero upstream firmware source modifications**.
 
 | Capability ID | Chip / Peripheral | Bus / Interface | Summary | Verified On |
 | --- | --- | --- | --- | --- |
