@@ -1,4 +1,4 @@
-# OneSay OS（`v0.1.21`）
+# OneSay OS（`v0.1.22`）
 
 面向带屏ESP32硬件开发板的开箱即用语音AI固件，直连OneSay Cloud与OneSay Agent Workspace（**喜宝**）。
 
@@ -12,24 +12,25 @@
 
 ---
 
-## 支持硬件列表（`v0.1.21`）
+## 支持硬件列表（`v0.1.22`）
 
-每款支持板型均在[GitHub Releases（`v0.1.21`）](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.21)提供独立、字节级可复现的专属固件包（内含`manifest.json`、`SHA256SUMS`与`THIRD_PARTY_NOTICES.txt`）：
+每款支持板型均在[GitHub Releases（`v0.1.22`）](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.22)提供独立、字节级可复现的专属固件包（内含`manifest.json`、`SHA256SUMS`与`THIRD_PARTY_NOTICES.txt`）：
 
 | 板型ID | 硬件型号 | 主控与屏幕 | 烧录方式 | 内置硬件能力 | 发布固件包 |
 | --- | --- | --- | --- | --- | --- |
-| `waveshare-175c` | 微雪ESP32-S3-Touch-AMOLED-1.75C | `ESP32-S3`，`466×466`圆形AMOLED | 全量烧录 + NVS | 全双工语音对话、实时字幕、喜宝动态形象、中英双语界面 | `onesay-os-0.1.21-waveshare-175c.zip` |
-| `esp-mosaico` | ESP-Mosaico | `ESP32-S31`，`480×480`圆角方形触摸屏 | 应用分区更新（`main_app`） | 全双工语音、Vibe Mode共存、屏幕二维码配对、喜宝动态形象 | `onesay-os-0.1.21-esp-mosaico.zip` |
-| `rotating-miaoban-v20` | 旋转喵伴V2.0（`CyberVoc-Board-V2_0`） | `ESP32-S3`，`360×360`圆形QSPI触摸屏 | 全量烧录 + NVS | 双麦听声辨位DOA转向、`AA 55`旋转底座、可自动恢复的`QMI8658A` 6轴陀螺仪、`AI01H`头顶触摸、`PG2`跨重启免按键供电保持 | `onesay-os-0.1.21-rotating-miaoban-v20.zip` |
+| `waveshare-175c` | 微雪ESP32-S3-Touch-AMOLED-1.75C | `ESP32-S3`，`466×466`圆形AMOLED | 全量烧录 + NVS | 全双工语音对话、实时字幕、喜宝动态形象、中英双语界面 | `onesay-os-0.1.22-waveshare-175c.zip` |
+| `esp-mosaico` | ESP-Mosaico | `ESP32-S31`，`480×480`圆角方形触摸屏 | 应用分区更新（`main_app`） | 全双工语音、Vibe Mode共存、屏幕二维码配对、喜宝动态形象 | `onesay-os-0.1.22-esp-mosaico.zip` |
+| `rotating-miaoban-v20` | 旋转喵伴V2.0（`CyberVoc-Board-V2_0`） | `ESP32-S3`，`360×360`圆形QSPI触摸屏 | 全量烧录 + NVS | 双麦听声辨位DOA转向、`AA 55`旋转底座、可自动恢复的`QMI8658A` 6轴陀螺仪、`AI01H`头顶轻点通话、`PG2`跨重启免按键供电保持 | `onesay-os-0.1.22-rotating-miaoban-v20.zip` |
 
 > **旋转喵伴V2.0首次烧录提示：** 请将USB-C数据线插入**头部主体**接口（请勿改刷`ESP32-C3`旋转底座）。首次从出厂固件（`esp-vocat`）替换为OneSay OS时，请持续按住电源键（`SW3`）直至烧录达到100%；安装OneSay OS后，`PG2`（`GPIO7`）RTC引脚保持会在软件重启与USB更新期间持续锁住供电，后续更新100%免按键。
 
-## 版本亮点（`v0.1.21`）
+## 版本亮点（`v0.1.22`）
 
-- **英文名改为Hebo：** 英文界面的应用标题、对话提示和配对界面显示Hebo，中文界面仍为喜宝。
-- **字体不变，闪存更宽裕：** 中文界面字体改为压缩存储，由LVGL自身解码；显示效果完全不变，每款开发板都多腾出近100 KB闪存空间。
-- **选项面板按设备语言显示：** 选项面板在连接断开时显示的提示现在也按设备语言显示。
-- **旋转喵伴V2.0陀螺仪自动恢复：** `QMI8658A`陀螺仪停止应答或丢失设置时，OneSay OS会重新探测并配置它（每次开机有次数上限，并记录原因），不会复位共享I2C总线。
+- **点一下头顶就和喜宝通话（旋转喵伴V2.0）：** 无论息屏还是亮屏，轻点一下头顶即可与喜宝发起语音通话，再点一下挂断。`AI01H`触摸只认上升沿，并按实际时间做60 ms防抖，手一直放在头顶也不会变成语音留言。
+- **语音留言未开放：** 按住通话键，或在旋转喵伴V2.0上按住屏幕上的喜宝，会录制留言；被服务拒绝的留言不会再重复发送，屏幕只提示一次OneSay拒绝了这条消息。
+- **配置更可靠：** 显示忙碌时收到的屏幕布局会在下一次读取配置时应用，设备设置只按准确的名称读取。
+- **旋转喵伴V2.0日志更干净：** 息屏时不再记录错误；`QMI8658A`读取失败每分钟汇总一次；陀螺仪停止应答时仍会自动重新配置（每次开机有次数上限，不会复位共享I2C总线）。
+- **英文名为Hebo：** 英文界面的应用标题、对话提示和配对界面显示Hebo，中文界面仍为喜宝；中文界面字体压缩存储，由LVGL自身解码。
 - **屏幕文字按原文显示：** 设备端语言层只翻译固件自身的界面文字；你输入的文字（例如Wi-Fi密码）、AI Agent回复、通知以及应用和网络名称都按原文显示。
 - **设备端屏幕布局引擎：** 支持预设、组件显示与喜宝形象大小和位置，并按板型提供默认布局。布局可在OneSay Cloud与OneSay Agent Workspace中配置和预览；通过OneSay网关连接的开发板会免重启实时应用这些布局和屏幕语言。
 
@@ -43,4 +44,4 @@ OneSay OS采用**零上游源码修改**的附加式模块化架构，确保随�
 
 ## 许可与第三方声明
 
-本仓库元数据采用[Apache License 2.0](LICENSE)许可。每款开发板固件二进制所包含的全部第三方组件（含固件内嵌的字体、符号字形与CA证书库）许可与归属声明均随固件包提供，并在`releases/v0.1.21/<board>/THIRD_PARTY_NOTICES.txt`中公开展示。
+本仓库元数据采用[Apache License 2.0](LICENSE)许可。每款开发板固件二进制所包含的全部第三方组件（含固件内嵌的字体、符号字形与CA证书库）许可与归属声明均随固件包提供，并在`releases/v0.1.22/<board>/THIRD_PARTY_NOTICES.txt`中公开展示。
