@@ -1,0 +1,61 @@
+{
+  "name": "OneSay OS esp-mosaico",
+  "version": "0.1.24",
+  "min_flash_bytes": 16318464,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S31",
+      "parts": [
+        {
+          "path": "muse-gadget.bin",
+          "offset": 2162688,
+          "sha256": "cd7aadd923b609491d9ce06b07ca54223592973f8765e65f4c24b0b0ef59dd0d",
+          "md5": "125c847c7f91ac31c2ce368c11375311",
+          "size": 4726896
+        }
+      ]
+    }
+  ],
+  "onesay": {
+    "schema": 1,
+    "board": "esp-mosaico",
+    "flash": "app-only",
+    "install": "iris_system_update",
+    "nvs": null,
+    "protect": [
+      {
+        "offset": 0,
+        "size": 2162688
+      },
+      {
+        "offset": 8454144,
+        "size": 7864320
+      }
+    ],
+    "partition_table_sha256": "80e31e7ed6bdb2e3d3f5276b82e9c7d9735229b411f732fa65c54bd4b248aee7",
+    "partition_table": {
+      "offset": 32768,
+      "size": 3072
+    },
+    "licenses": "THIRD_PARTY_NOTICES.txt",
+    "staging_only": false,
+    "muse_commit": "dfff3ea5e2b97b493b0b6495cb290dd2221662ed",
+    "esp_idf": "7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe",
+    "release": {
+      "version": "0.1.24",
+      "sdk": {
+        "version": "v0.1.11",
+        "linked": false
+      },
+      "contract_protocol": 9
+    },
+    "product_server_hosts": {
+      "api": [
+        "https://pa-gw.onesay.com"
+      ],
+      "noise": [
+        "pa-gw.onesay.com"
+      ]
+    }
+  }
+}

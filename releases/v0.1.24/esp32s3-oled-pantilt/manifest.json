@@ -1,0 +1,87 @@
+{
+  "name": "OneSay OS ESP32-S3 Desk Robot",
+  "version": "0.1.24",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "min_flash_bytes": 16777216,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 0,
+          "sha256": "0780bc75a69b32b4606236dbb0994375ab587900b26349e28250dec136437371",
+          "md5": "7fa5fec90e674eaccc518885ca68064a",
+          "size": 21264
+        },
+        {
+          "path": "partition-table.bin",
+          "offset": 65536,
+          "sha256": "4294c3a9a4ee2882eeb99ef3a01bed674130eb8fdacac390ef4c5e4576a3afe7",
+          "md5": "35088d7a6d12f5a0588db914c919fdbd",
+          "size": 3072
+        },
+        {
+          "path": "ota_data_initial.bin",
+          "offset": 118784,
+          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+          "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+          "size": 8192
+        },
+        {
+          "path": "muse-gadget.bin",
+          "offset": 131072,
+          "sha256": "e31ab32b395f7a714072588672cf57ed82916492860e6a9a6395fdad70f92029",
+          "md5": "38f16a6eaa7590e3e0d0b1c63fad43bb",
+          "size": 1708032
+        }
+      ]
+    }
+  ],
+  "onesay": {
+    "schema": 1,
+    "board": "esp32s3-oled-pantilt",
+    "flash": "full",
+    "install": "esptool",
+    "nvs": {
+      "offset": 69632,
+      "size": 49152,
+      "layout": "muse-provision-v2"
+    },
+    "protect": [
+      {
+        "offset": 8519680,
+        "size": 8192
+      },
+      {
+        "offset": 8585216,
+        "size": 8192000
+      }
+    ],
+    "partition_table": {
+      "offset": 65536,
+      "size": 3072
+    },
+    "licenses": "THIRD_PARTY_NOTICES.txt",
+    "staging_only": false,
+    "muse_commit": "dfff3ea5e2b97b493b0b6495cb290dd2221662ed",
+    "esp_idf": "76f5dedd9950a3012fee8fb7d5586df21fc67802",
+    "release": {
+      "version": "0.1.24",
+      "sdk": {
+        "version": "v0.1.11",
+        "linked": false
+      },
+      "contract_protocol": 9
+    },
+    "product_server_hosts": {
+      "api": [
+        "https://pa-gw.onesay.com"
+      ],
+      "noise": [
+        "pa-gw.onesay.com"
+      ]
+    }
+  }
+}
