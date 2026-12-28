@@ -1,4 +1,4 @@
-# OneSay OS (`v0.1.24`)
+# OneSay OS (`v0.1.25`)
 
 Turnkey voice AI firmware for supported ESP32 hardware boards, connecting directly to OneSay Cloud and OneSay Agent Workspace (**Hebo**).
 
@@ -14,25 +14,27 @@ Turnkey voice AI firmware for supported ESP32 hardware boards, connecting direct
 
 ---
 
-## Supported Boards (`v0.1.24`)
+## Supported Boards (`v0.1.25`)
 
-Every board receives a dedicated, reproducibly built firmware bundle under [GitHub Releases](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.24) (with `manifest.json`, `SHA256SUMS`, and `THIRD_PARTY_NOTICES.txt`):
+Every board receives a dedicated, reproducibly built firmware bundle under [GitHub Releases](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.25) (with `manifest.json`, `SHA256SUMS`, and `THIRD_PARTY_NOTICES.txt`):
 
 | Board ID | Hardware Model | Chip & Display | Flash Mode | Built-in Capabilities | Release Bundle |
 | --- | --- | --- | --- | --- | --- |
-| `waveshare-175c` | Waveshare ESP32-S3-Touch-AMOLED-1.75C | `ESP32-S3`, `466×466` round AMOLED | Full flash + NVS | Full-duplex voice, captions, Plush Hebo avatar, bilingual UI (`en`/`zh-CN`) | `onesay-os-0.1.24-waveshare-175c.zip` |
-| `esp-mosaico` | ESP-Mosaico | `ESP32-S31`, `480×480` rounded-square touchscreen | App-only (`main_app`) | Full-duplex voice, Vibe Mode coexistence, on-screen QR pairing, Plush Hebo avatar | `onesay-os-0.1.24-esp-mosaico.zip` |
-| `rotating-miaoban-v20` | Rotating Miaoban V2.0 (`CyberVoc-Board-V2_0`) | `ESP32-S3`, `360×360` round QSPI touchscreen | Full flash + NVS | Dual-mic acoustic DOA tracking, `AA 55` rotating base, `QMI8658A` 6-axis IMU with self-recovery, `AI01H` head-top tap that starts or ends a call, glitch-free `PG2` RTC pad hold | `onesay-os-0.1.24-rotating-miaoban-v20.zip` |
-| `dfrobot-dfr1221` | DFRobot DFR1221 Round Display (units sold after July 2025, with a PDM microphone) | `ESP32-S3`, `360×360` round QSPI touchscreen | Full flash + NVS | Voice with Hebo through your powered speaker or headphones, captions, Plush Hebo avatar, bilingual UI (`en`/`zh-CN`) | `onesay-os-0.1.24-dfrobot-dfr1221.zip` |
-| `esp32s3-oled-pantilt` | ESP32-S3 Desk Robot | `ESP32-S3`, `128×64` monochrome OLED | Full flash + NVS | Voice with Hebo, animated eyes, `PAJ7620` hand gestures, two-servo pan-tilt head | `onesay-os-0.1.24-esp32s3-oled-pantilt.zip` |
+| `waveshare-175c` | Waveshare ESP32-S3-Touch-AMOLED-1.75C | `ESP32-S3`, `466×466` round AMOLED | Full flash + NVS | Full-duplex voice, captions, Plush Hebo avatar, bilingual UI (`en`/`zh-CN`) | `onesay-os-0.1.25-waveshare-175c.zip` |
+| `esp-mosaico` | ESP-Mosaico | `ESP32-S31`, `480×480` rounded-square touchscreen | App-only (`main_app`) | Full-duplex voice, Vibe Mode coexistence, on-screen QR pairing, Plush Hebo avatar | `onesay-os-0.1.25-esp-mosaico.zip` |
+| `rotating-miaoban-v20` | Rotating Miaoban V2.0 (`CyberVoc-Board-V2_0`) | `ESP32-S3`, `360×360` round QSPI touchscreen | Full flash + NVS | Dual-mic acoustic DOA tracking, `AA 55` rotating base, `QMI8658A` 6-axis IMU with self-recovery, `AI01H` head-top tap that starts or ends a call, glitch-free `PG2` RTC pad hold | `onesay-os-0.1.25-rotating-miaoban-v20.zip` |
+| `dfrobot-dfr1221` | DFRobot DFR1221 Round Display (units sold after July 2025, with a PDM microphone) | `ESP32-S3`, `360×360` round QSPI touchscreen | Full flash + NVS | Voice with Hebo through your powered speaker or headphones, captions, Plush Hebo avatar, bilingual UI (`en`/`zh-CN`) | `onesay-os-0.1.25-dfrobot-dfr1221.zip` |
+| `esp32s3-oled-pantilt` | ESP32-S3 Desk Robot | `ESP32-S3`, `128×64` monochrome OLED | Full flash + NVS | Voice with Hebo, animated eyes, `PAJ7620` hand gestures, two-servo pan-tilt head | `onesay-os-0.1.25-esp32s3-oled-pantilt.zip` |
 
-> **Rotating Miaoban V2.0 First-Flash Note:** Plug USB-C into the **head unit** (never reflash the `ESP32-C3` rotating base). When replacing factory firmware (`esp-vocat`) with OneSay OS for the first time, press and hold the power key (`SW3`) until flashing reaches 100%. Once OneSay OS is installed, `PG2` (`GPIO7`) RTC pad hold keeps power latched across software resets and USB updates—all subsequent updates are 100% hands-free.
+> **Rotating Miaoban V2.0 First-Flash Note:** Plug USB-C into the **head unit** (never reflash the `ESP32-C3` rotating base). When replacing factory firmware (`esp-vocat`) with OneSay OS for the first time, press and hold the power key (`SW3`) until flashing reaches 100%. Once OneSay OS is installed, `PG2` (`GPIO7`) RTC pad hold keeps power latched across software resets and USB updates—later updates need no key press.
 
-## Highlights (`v0.1.24`)
+## Highlights (`v0.1.25`)
 
-- **Two new boards:** the DFRobot DFR1221 Round Display and the ESP32-S3 Desk Robot.
-- **OneSay servers only:** a board signs in to, and sends voice and account data to, only the OneSay environment its firmware was made for. A board whose saved pairing points elsewhere asks to be paired again. A Muse token entered by hand on the board does not work; pair the board by scanning its QR code. Firmware updates are accepted only from OneSay's servers.
-- **Rectangular screens (ESP-Mosaico):** the status row at the top does not cover Hebo's head, and the red recording ring does not cover the microphone and power icons.
+- **Call captions (boards with a touchscreen):** in a hands-free call, captions fill up to three lines and roll line by line; they stay in place when the voice ends.
+- **No empty boxes (boards with a touchscreen):** signs such as ℃, accented letters, Greek, Cyrillic and most Chinese and Japanese characters are drawn; no character shows as an empty box.
+- **Private by design:** the log on the USB port holds neither what you say nor the names of Wi-Fi networks, the board does not send the name of your Wi-Fi network, and no server can fetch the board's log.
+- **OneSay servers only:** a board signs in to, and sends voice and account data to, only the OneSay environment its firmware was made for. A board whose saved pairing points elsewhere asks to be paired again. Firmware updates are accepted only from OneSay's servers.
+- **ESP32-S3 Desk Robot gestures:** the robot ignores gestures while its head moves and for about half a second after, so it does not mistake its own movement for your hand. This board is updated over USB only.
 - **Tap the head to call Hebo (Rotating Miaoban V2.0):** a tap on the head starts a voice call with Hebo whether the screen is asleep or awake, and a second tap hangs up. The `AI01H` touch is read on its rising edge with a 60 ms debounce in real time, so a hand left on the head never turns into a voice note.
 - **Voice notes are not open yet:** holding the talk button, or Hebo on the Rotating Miaoban V2.0 screen, records a note; a note the service refuses is never sent again, and the screen says once that OneSay refused it.
 - **Steadier configuration:** a screen layout that arrives while the display is busy is applied at the next configuration read, and device settings are read only under their exact names.
@@ -41,22 +43,17 @@ Every board receives a dedicated, reproducibly built firmware bundle under [GitH
 - **Screen text shown as written:** the on-device language layer translates only the firmware's own screen text; text you type (such as Wi-Fi passwords), AI Agent replies, notifications, and app and network names appear exactly as written.
 - **On-device screen layout engine:** presets, widget visibility, and Hebo avatar size and position with per-board defaults. Layouts are configured and previewed in OneSay Cloud and OneSay Agent Workspace, and boards connected through the OneSay gateway apply them, with the screen language, live and without a reboot.
 
-## Known issues (`v0.1.24`)
-
-- **DFRobot DFR1221:** with the volume saved at 35% or lower, the board may have no sound after a restart. Set the volume to 50% or higher in one step, and then keep it above 35%.
-- **ESP32-S3 Desk Robot:** while its head moves, the robot can mistake the movement for a hand gesture, so a call can start or end by itself. A call that starts this way turns on the microphone and uses your allowance until it ends. Push your hand toward the gesture sensor to end the call or to start a new one.
-
 ---
 
 ## Reusable Hardware & Chip Capability Library
 
-OneSay OS layers board wiring and chip drivers strictly as additive external modules with **zero modifications to upstream firmware sources**, keeping upstream synchronization seamless across releases. Reusable chip channels—including `QMI8658A/C` 6-axis IMU, `AI01H` head-top touch, `ES7210` + `esp_apa_doa` dual-mic acoustic DOA, `AA 55` UART rotating base control, glitch-free `PG2/PG1` soft-latch power hold, `BQ27220` fuel gauge, `ST77916` / `CO5300` displays, and `CST816S` touch, codec-less I2S audio, `SSD1306` OLED, `PAJ7620` gestures, and pan-tilt servos—are indexed in [`CHIP_CAPABILITY_CATALOG.md`](CHIP_CAPABILITY_CATALOG.md) so new hardware boards using the same chips reuse verified communication channels immediately.
+OneSay OS adds board wiring and chip drivers as external modules: **no board or chip feature changes the upstream firmware source**. The only patches to that source are small and shared by every board: the choice of screen language and the list of product server hosts. Reusable chip channels—including `QMI8658A/C` 6-axis IMU, `AI01H` head-top touch, `ES7210` + `esp_apa_doa` dual-mic acoustic DOA, `AA 55` UART rotating base control, glitch-free `PG2/PG1` soft-latch power hold, `BQ27220` fuel gauge, `ST77916` / `CO5300` displays, and `CST816S` touch, codec-less I2S audio, `SSD1306` OLED, `PAJ7620` gestures, and pan-tilt servos—are indexed in [`CHIP_CAPABILITY_CATALOG.md`](CHIP_CAPABILITY_CATALOG.md) so new hardware boards using the same chips reuse verified communication channels immediately.
 
 ---
 
 ## Offline Flashing (`esptool`)
 
-1. Download your board's release archive from [Releases (`v0.1.24`)](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.24) and verify its checksum against `SHA256SUMS.txt`.
+1. Download your board's release archive from [Releases (`v0.1.25`)](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.25) and verify its checksum against `SHA256SUMS.txt`.
 2. Extract the archive and check `manifest.json` for exact partition offsets and `chipFamily`.
 3. For browser-based one-click flashing with automatic Wi-Fi and device provisioning, use [OneSay Agent Workspace](https://agent.onesay.com) or [OneSay Cloud Web Flasher](https://cloud.onesay.com/cloud/devices/flash/).
 
@@ -64,4 +61,4 @@ OneSay OS layers board wiring and chip drivers strictly as additive external mod
 
 ## Licensing & Third-Party Notices
 
-This repository metadata is licensed under the [Apache License 2.0](LICENSE). Complete third-party component licenses and attributions for every board's firmware binary, including the fonts, symbol glyphs and CA certificate store it embeds, are bundled in each release archive and mirrored under `releases/v0.1.24/<board>/THIRD_PARTY_NOTICES.txt`.
+This repository metadata is licensed under the [Apache License 2.0](LICENSE). Complete third-party component licenses and attributions for every board's firmware binary, including the fonts, symbol glyphs and CA certificate store it embeds, are bundled in each release archive and mirrored under `releases/v0.1.25/<board>/THIRD_PARTY_NOTICES.txt`.
