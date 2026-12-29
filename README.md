@@ -1,4 +1,4 @@
-# OneSay OS (`v0.1.25`)
+# OneSay OS (`v0.1.27`)
 
 Turnkey voice AI firmware for supported ESP32 hardware boards, connecting directly to OneSay Cloud and OneSay Agent Workspace (**Hebo**).
 
@@ -7,29 +7,33 @@ Turnkey voice AI firmware for supported ESP32 hardware boards, connecting direct
 - **ESP-Mosaico over Wi-Fi:** Mosaico Vibe Mode 6-digit IDEA code, once the OneSay Hebo listing is live on [mosaico.ai](https://mosaico.ai/zh-hans/software)
 - **Developer Guides:**
   - [Rotating Miaoban V2.0 Quickstart](https://developers.onesay.com/docs/guides/rotating-miaoban/)
-  - [ESP-Mosaico & OneSay OS Quickstart](https://developers.onesay.com/docs/guides/esp-mosaico/)
+  - [ESP-Mosaico and Waveshare 1.75C Quickstart](https://developers.onesay.com/docs/guides/esp-mosaico/)
   - [DFRobot DFR1221 Quickstart](https://developers.onesay.com/docs/guides/dfrobot-dfr1221/)
   - [ESP32-S3 Desk Robot Quickstart](https://developers.onesay.com/docs/guides/esp32s3-desk-robot/)
   - [OneSay OS Hardware & Chip Capability Library](https://developers.onesay.com/docs/guides/onesay-os-hardware-library/)
 
 ---
 
-## Supported Boards (`v0.1.25`)
+## Supported Boards (`v0.1.27`)
 
-Every board receives a dedicated, reproducibly built firmware bundle under [GitHub Releases](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.25) (with `manifest.json`, `SHA256SUMS`, and `THIRD_PARTY_NOTICES.txt`):
+Every board receives a dedicated, reproducibly built firmware bundle under [GitHub Releases](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.27) (with `manifest.json`, `SHA256SUMS`, and `THIRD_PARTY_NOTICES.txt`):
 
 | Board ID | Hardware Model | Chip & Display | Flash Mode | Built-in Capabilities | Release Bundle |
 | --- | --- | --- | --- | --- | --- |
-| `waveshare-175c` | Waveshare ESP32-S3-Touch-AMOLED-1.75C | `ESP32-S3`, `466×466` round AMOLED | Full flash + NVS | Full-duplex voice, captions, Plush Hebo avatar, bilingual UI (`en`/`zh-CN`) | `onesay-os-0.1.25-waveshare-175c.zip` |
-| `esp-mosaico` | ESP-Mosaico | `ESP32-S31`, `480×480` rounded-square touchscreen | App-only (`main_app`) | Full-duplex voice, Vibe Mode coexistence, on-screen QR pairing, Plush Hebo avatar | `onesay-os-0.1.25-esp-mosaico.zip` |
-| `rotating-miaoban-v20` | Rotating Miaoban V2.0 (`CyberVoc-Board-V2_0`) | `ESP32-S3`, `360×360` round QSPI touchscreen | Full flash + NVS | Dual-mic acoustic DOA tracking, `AA 55` rotating base, `QMI8658A` 6-axis IMU with self-recovery, `AI01H` head-top tap that starts or ends a call, glitch-free `PG2` RTC pad hold | `onesay-os-0.1.25-rotating-miaoban-v20.zip` |
-| `dfrobot-dfr1221` | DFRobot DFR1221 Round Display (units sold after July 2025, with a PDM microphone) | `ESP32-S3`, `360×360` round QSPI touchscreen | Full flash + NVS | Voice with Hebo through your powered speaker or headphones, captions, Plush Hebo avatar, bilingual UI (`en`/`zh-CN`) | `onesay-os-0.1.25-dfrobot-dfr1221.zip` |
-| `esp32s3-oled-pantilt` | ESP32-S3 Desk Robot | `ESP32-S3`, `128×64` monochrome OLED | Full flash + NVS | Voice with Hebo, animated eyes, `PAJ7620` hand gestures, two-servo pan-tilt head | `onesay-os-0.1.25-esp32s3-oled-pantilt.zip` |
+| `waveshare-175c` | Waveshare ESP32-S3-Touch-AMOLED-1.75C | `ESP32-S3`, `466×466` round AMOLED | Full flash + NVS | Voice with Hebo that you can talk over (volume 70 or lower), captions, Plush Hebo avatar, bilingual UI (`en`/`zh-CN`) | `onesay-os-0.1.27-waveshare-175c.zip` |
+| `esp-mosaico` | ESP-Mosaico | `ESP32-S31`, `480×480` rounded-square touchscreen | App-only (`main_app`) | Voice with Hebo (take turns), Vibe Mode coexistence, on-screen QR pairing, Plush Hebo avatar | `onesay-os-0.1.27-esp-mosaico.zip` |
+| `rotating-miaoban-v20` | Rotating Miaoban V2.0 (`CyberVoc-Board-V2_0`) | `ESP32-S3`, `360×360` round QSPI touchscreen | Full flash + NVS | Dual-mic acoustic DOA tracking, `AA 55` rotating base, `QMI8658A` 6-axis IMU with self-recovery, `AI01H` head-top tap that starts or ends a call, glitch-free `PG2` RTC pad hold | `onesay-os-0.1.27-rotating-miaoban-v20.zip` |
+| `dfrobot-dfr1221` | DFRobot DFR1221 Round Display (units sold after July 2025, with a PDM microphone) | `ESP32-S3`, `360×360` round QSPI touchscreen | Full flash + NVS | Voice with Hebo through your powered speaker or headphones, captions, Plush Hebo avatar, bilingual UI (`en`/`zh-CN`) | `onesay-os-0.1.27-dfrobot-dfr1221.zip` |
+| `esp32s3-oled-pantilt` | ESP32-S3 Desk Robot | `ESP32-S3`, `128×64` monochrome OLED | Full flash + NVS | Voice with Hebo, animated eyes, `PAJ7620` hand gestures, two-servo pan-tilt head | `onesay-os-0.1.27-esp32s3-oled-pantilt.zip` |
 
 > **Rotating Miaoban V2.0 First-Flash Note:** Plug USB-C into the **head unit** (never reflash the `ESP32-C3` rotating base). When replacing factory firmware (`esp-vocat`) with OneSay OS for the first time, press and hold the power key (`SW3`) until flashing reaches 100%. Once OneSay OS is installed, `PG2` (`GPIO7`) RTC pad hold keeps power latched across software resets and USB updates—later updates need no key press.
 
-## Highlights (`v0.1.25`)
+## Highlights (`v0.1.27`)
 
+- **Talking over a reply (Waveshare 1.75C AMOLED):** in a hands-free call started at volume 70 or lower, you can speak while the Agent is speaking, and it stops to listen. Set the volume before the call: a call started above 70 takes turns until it ends, even if you turn the volume down. Speak up or move closer; a normal or quiet voice may not be heard while the Agent is speaking.
+- **First version of talking over a reply:** the board may hear quiet speech less well than `0.1.25` does. To go back to taking turns, set the volume above 70 before a call. Quiet speech may still be heard less well than with `0.1.25`, because the board now listens differently at every volume.
+- **Stopping a reply with a press (Waveshare 1.75C AMOLED):** press once while the Agent is speaking to stop the reply; the call goes on. Press again to hang up.
+- **Sound settings (ESP32-S3 Desk Robot):** in OneSay Agent Workspace and OneSay Cloud you can now set the robot's speaker volume, turn the speaker off and on, and raise the microphone gain from 30 dB up to 36 dB. While the robot is online and not in a call, it takes a change within an hour; to apply it right away, restart the robot.
 - **Call captions (boards with a touchscreen):** in a hands-free call, captions fill up to three lines and roll line by line; they stay in place when the voice ends.
 - **No empty boxes (boards with a touchscreen):** signs such as ℃, accented letters, Greek, Cyrillic and most Chinese and Japanese characters are drawn; no character shows as an empty box.
 - **Private by design:** the log on the USB port holds neither what you say nor the names of Wi-Fi networks, the board does not send the name of your Wi-Fi network, and no server can fetch the board's log.
@@ -53,7 +57,7 @@ OneSay OS adds board wiring and chip drivers as external modules: **no board or 
 
 ## Offline Flashing (`esptool`)
 
-1. Download your board's release archive from [Releases (`v0.1.25`)](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.25) and verify its checksum against `SHA256SUMS.txt`.
+1. Download your board's release archive from [Releases (`v0.1.27`)](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.27) and verify its checksum against `SHA256SUMS.txt`.
 2. Extract the archive and check `manifest.json` for exact partition offsets and `chipFamily`.
 3. For browser-based one-click flashing with automatic Wi-Fi and device provisioning, use [OneSay Agent Workspace](https://agent.onesay.com) or [OneSay Cloud Web Flasher](https://cloud.onesay.com/cloud/devices/flash/).
 
@@ -61,4 +65,4 @@ OneSay OS adds board wiring and chip drivers as external modules: **no board or 
 
 ## Licensing & Third-Party Notices
 
-This repository metadata is licensed under the [Apache License 2.0](LICENSE). Complete third-party component licenses and attributions for every board's firmware binary, including the fonts, symbol glyphs and CA certificate store it embeds, are bundled in each release archive and mirrored under `releases/v0.1.25/<board>/THIRD_PARTY_NOTICES.txt`.
+This repository metadata is licensed under the [Apache License 2.0](LICENSE). Complete third-party component licenses and attributions for every board's firmware binary, including the fonts, symbol glyphs and CA certificate store it embeds, are bundled in each release archive and mirrored under `releases/v0.1.27/<board>/THIRD_PARTY_NOTICES.txt`.

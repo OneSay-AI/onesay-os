@@ -1,4 +1,4 @@
-# OneSay OS（`v0.1.25`）
+# OneSay OS（`v0.1.27`）
 
 面向ESP32硬件开发板的开箱即用语音AI固件，直连OneSay Cloud与OneSay Agent Workspace（**喜宝**）。
 
@@ -7,29 +7,33 @@
 - **ESP-Mosaico无线安装**：喜宝在[mosaico.ai](https://mosaico.ai/zh-hans/software)上架后，可在Mosaico Vibe Mode中输入6位IDEA码安装
 - **开发者文档与上手指南**：
   - [旋转喵伴V2.0快速入门](https://developers.onesay.com/zh-CN/docs/guides/rotating-miaoban/)
-  - [ESP-Mosaico与OneSay OS快速入门](https://developers.onesay.com/zh-CN/docs/guides/esp-mosaico/)
+  - [ESP-Mosaico和Waveshare 1.75C快速入门](https://developers.onesay.com/zh-CN/docs/guides/esp-mosaico/)
   - [DFRobot DFR1221快速入门](https://developers.onesay.com/zh-CN/docs/guides/dfrobot-dfr1221/)
   - [ESP32-S3桌面机器人快速入门](https://developers.onesay.com/zh-CN/docs/guides/esp32s3-desk-robot/)
   - [OneSay OS硬件与芯片能力支持库](https://developers.onesay.com/zh-CN/docs/guides/onesay-os-hardware-library/)
 
 ---
 
-## 支持硬件列表（`v0.1.25`）
+## 支持硬件列表（`v0.1.27`）
 
-每款支持板型均在[GitHub Releases（`v0.1.25`）](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.25)提供独立、可复现的专属固件包（内含`manifest.json`、`SHA256SUMS`与`THIRD_PARTY_NOTICES.txt`）：
+每款支持板型均在[GitHub Releases（`v0.1.27`）](https://github.com/OneSay-AI/onesay-os/releases/tag/v0.1.27)提供独立、可复现的专属固件包（内含`manifest.json`、`SHA256SUMS`与`THIRD_PARTY_NOTICES.txt`）：
 
 | 板型ID | 硬件型号 | 主控与屏幕 | 烧录方式 | 内置硬件能力 | 发布固件包 |
 | --- | --- | --- | --- | --- | --- |
-| `waveshare-175c` | 微雪ESP32-S3-Touch-AMOLED-1.75C | `ESP32-S3`，`466×466`圆形AMOLED | 全量烧录 + NVS | 全双工语音对话、字幕、喜宝动态形象、中英双语界面 | `onesay-os-0.1.25-waveshare-175c.zip` |
-| `esp-mosaico` | ESP-Mosaico | `ESP32-S31`，`480×480`圆角方形触摸屏 | 应用分区更新（`main_app`） | 全双工语音、Vibe Mode共存、屏幕二维码配对、喜宝动态形象 | `onesay-os-0.1.25-esp-mosaico.zip` |
-| `rotating-miaoban-v20` | 旋转喵伴V2.0（`CyberVoc-Board-V2_0`） | `ESP32-S3`，`360×360`圆形QSPI触摸屏 | 全量烧录 + NVS | 双麦听声辨位DOA转向、`AA 55`旋转底座、可自动恢复的`QMI8658A` 6轴陀螺仪、`AI01H`头顶轻点通话、`PG2`跨重启免按键供电保持 | `onesay-os-0.1.25-rotating-miaoban-v20.zip` |
-| `dfrobot-dfr1221` | DFRobot DFR1221圆屏（2025年7月之后出售、配PDM麦克风的批次） | `ESP32-S3`，`360×360`圆形QSPI触摸屏 | 全量烧录 + NVS | 外接有源音箱或耳机与喜宝语音对话、字幕、喜宝动态形象、中英双语界面 | `onesay-os-0.1.25-dfrobot-dfr1221.zip` |
-| `esp32s3-oled-pantilt` | ESP32-S3桌面机器人 | `ESP32-S3`，`128×64`单色OLED | 全量烧录 + NVS | 与喜宝语音对话、动态眼睛、`PAJ7620`手势、双舵机云台头部 | `onesay-os-0.1.25-esp32s3-oled-pantilt.zip` |
+| `waveshare-175c` | 微雪ESP32-S3-Touch-AMOLED-1.75C | `ESP32-S3`，`466×466`圆形AMOLED | 全量烧录 + NVS | 与喜宝语音对话，音量70及以下可边说边听、字幕、喜宝动态形象、中英双语界面 | `onesay-os-0.1.27-waveshare-175c.zip` |
+| `esp-mosaico` | ESP-Mosaico | `ESP32-S31`，`480×480`圆角方形触摸屏 | 应用分区更新（`main_app`） | 与喜宝语音对话（轮流说话）、Vibe Mode共存、屏幕二维码配对、喜宝动态形象 | `onesay-os-0.1.27-esp-mosaico.zip` |
+| `rotating-miaoban-v20` | 旋转喵伴V2.0（`CyberVoc-Board-V2_0`） | `ESP32-S3`，`360×360`圆形QSPI触摸屏 | 全量烧录 + NVS | 双麦听声辨位DOA转向、`AA 55`旋转底座、可自动恢复的`QMI8658A` 6轴陀螺仪、`AI01H`头顶轻点通话、`PG2`跨重启免按键供电保持 | `onesay-os-0.1.27-rotating-miaoban-v20.zip` |
+| `dfrobot-dfr1221` | DFRobot DFR1221圆屏（2025年7月之后出售、配PDM麦克风的批次） | `ESP32-S3`，`360×360`圆形QSPI触摸屏 | 全量烧录 + NVS | 外接有源音箱或耳机与喜宝语音对话、字幕、喜宝动态形象、中英双语界面 | `onesay-os-0.1.27-dfrobot-dfr1221.zip` |
+| `esp32s3-oled-pantilt` | ESP32-S3桌面机器人 | `ESP32-S3`，`128×64`单色OLED | 全量烧录 + NVS | 与喜宝语音对话、动态眼睛、`PAJ7620`手势、双舵机云台头部 | `onesay-os-0.1.27-esp32s3-oled-pantilt.zip` |
 
 > **旋转喵伴V2.0首次烧录提示**：请将USB-C数据线插入**头部主体**接口（请勿改刷`ESP32-C3`旋转底座）。首次从出厂固件（`esp-vocat`）替换为OneSay OS时，请持续按住电源键（`SW3`）直至烧录达到100%；安装OneSay OS后，`PG2`（`GPIO7`）RTC引脚保持会在软件重启与USB更新期间持续锁住供电，后续更新无需按键。
 
-## 版本亮点（`v0.1.25`）
+## 版本亮点（`v0.1.27`）
 
+- **边说边听（Waveshare 1.75C AMOLED）**：免提通话开始时，如果音量在70或以下，Agent说话时你可以直接开口，它会停下来听。请在通话开始前调好音量：开始时音量高于70的通话，中途调低也不会切换，仍要等它说完再说。Agent说话时，正常音量或小声说话可能听不到，请大声一点或靠近些。
+- **边说边听是第一版**：小声说话时，可能不如`0.1.25`灵敏。想恢复成说完再听，请在通话开始前把音量调到高于70。这时小声仍可能不如`0.1.25`灵敏，因为收音方式在任何音量下都变了。
+- **按一下停止回答（Waveshare 1.75C AMOLED）**：Agent说话时按一下，回答停止，通话继续；再按一下挂断。
+- **声音设置（ESP32-S3桌面机器人）**：在OneSay Agent Workspace和OneSay Cloud中，现在可以调节机器人的扬声器音量、开关扬声器，并把麦克风增益从30 dB调高到最多36 dB。机器人联网且不在通话中时，一小时内生效；重启机器人立刻生效。
 - **通话字幕（带触摸屏的开发板）**：免提通话的字幕最多显示三行，逐行滚动；说完后字幕留在原位。
 - **没有空方框（带触摸屏的开发板）**：℃等符号、带重音的字母、希腊字母、西里尔字母，以及绝大多数汉字和日文汉字都能正常显示，任何字都不会变成空方框。
 - **隐私**：USB串口日志不包含你说的话和Wi-Fi名称，开发板不上传你的Wi-Fi名称，服务器也无法读取开发板的日志。
@@ -53,4 +57,4 @@ OneSay OS以外部模块的形式加入板级接线与芯片驱动，**开发板
 
 ## 许可与第三方声明
 
-本仓库元数据采用[Apache License 2.0](LICENSE)许可。每款开发板固件二进制所包含的全部第三方组件（含固件内嵌的字体、符号字形与CA证书库）许可与归属声明均随固件包提供，并在`releases/v0.1.25/<board>/THIRD_PARTY_NOTICES.txt`中公开展示。
+本仓库元数据采用[Apache License 2.0](LICENSE)许可。每款开发板固件二进制所包含的全部第三方组件（含固件内嵌的字体、符号字形与CA证书库）许可与归属声明均随固件包提供，并在`releases/v0.1.27/<board>/THIRD_PARTY_NOTICES.txt`中公开展示。
