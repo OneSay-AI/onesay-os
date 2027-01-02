@@ -1,0 +1,89 @@
+{
+  "name": "OneSay OS sdgoods",
+  "version": "0.1.29",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "min_flash_bytes": 16777216,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 0,
+          "sha256": "b149ac8e971501a6d67e461911847948b4de7060fb13005518be62136bdcbac8",
+          "md5": "f109cf7a863a42a9811a44c99c9e4090",
+          "size": 21632
+        },
+        {
+          "path": "partition-table.bin",
+          "offset": 65536,
+          "sha256": "4294c3a9a4ee2882eeb99ef3a01bed674130eb8fdacac390ef4c5e4576a3afe7",
+          "md5": "35088d7a6d12f5a0588db914c919fdbd",
+          "size": 3072
+        },
+        {
+          "path": "ota_data_initial.bin",
+          "offset": 118784,
+          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+          "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+          "size": 8192
+        },
+        {
+          "path": "muse-gadget.bin",
+          "offset": 131072,
+          "sha256": "d262302f2e254a133af1d98a1f5583cbd7ea6bcc34f4edf5281f93f1318245ec",
+          "md5": "c431861395f4e8177a3a0ada376643a8",
+          "size": 3608576
+        }
+      ]
+    }
+  ],
+  "onesay": {
+    "schema": 1,
+    "board": "sdgoods-round-185",
+    "flash": "full",
+    "install": "esptool",
+    "nvs": {
+      "offset": 69632,
+      "size": 49152,
+      "layout": "muse-provision-v2"
+    },
+    "protect": [
+      {
+        "offset": 8519680,
+        "size": 8192
+      },
+      {
+        "offset": 8585216,
+        "size": 8192000
+      }
+    ],
+    "partition_table": {
+      "offset": 65536,
+      "size": 3072
+    },
+    "licenses": "THIRD_PARTY_NOTICES.txt",
+    "staging_only": false,
+    "muse_commit": "dfff3ea5e2b97b493b0b6495cb290dd2221662ed",
+    "esp_idf": "76f5dedd9950a3012fee8fb7d5586df21fc67802",
+    "release": {
+      "version": "0.1.29",
+      "sdk": {
+        "version": "v0.1.11",
+        "linked": false
+      },
+      "contract_protocol": 9
+    },
+    "product_server_hosts": {
+      "api": [
+        "https://pa-gw.onesay.com"
+      ],
+      "noise": [
+        "pa-gw.onesay.com"
+      ]
+    },
+    "ai_voice_label": "off",
+    "edition": "international"
+  }
+}
